@@ -274,6 +274,15 @@ button {
   margin-bottom: 15px;
 }
 
+.package-icon img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 6px 14px rgba(53, 186, 255, 0.35));
+}
+
 .package-card h3 {
   font-size: 19px;
   margin-bottom: 10px;
@@ -348,6 +357,84 @@ button {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.7;
+}
+
+/* OWNER */
+
+.owner-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: linear-gradient(145deg, #171d36, #101427);
+  border: 1px solid #292b50;
+  border-radius: 20px;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  box-shadow: 0 15px 40px #00000025;
+}
+
+.owner-avatar {
+  width: 170px;
+  height: 170px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 2px solid #7354b9;
+  flex-shrink: 0;
+  background: #1a2038;
+}
+
+.owner-avatar-fallback {
+  display: none;
+  width: 170px;
+  height: 170px;
+  border-radius: 18px;
+  border: 2px solid #7354b9;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #8045ef, #398cff);
+  place-items: center;
+  font-size: 48px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.owner-role {
+  display: inline-block;
+  padding: 7px 14px;
+  background: #9b5cff20;
+  border: 1px solid #9b5cff70;
+  color: #c7a6ff;
+  border-radius: 30px;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.owner-info h3 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.owner-info p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 15px;
+  margin-bottom: 20px;
+  max-width: 520px;
+}
+
+.owner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.owner-meta span {
+  padding: 9px 14px;
+  background: #1a2038;
+  border-radius: 8px;
+  font-size: 13px;
+  border: 1px solid #303453;
+  color: #d7def2;
 }
 
 /* FOOTER */
@@ -496,6 +583,28 @@ footer h3 {
     grid-template-columns: 1fr;
   }
 
+  .owner-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 22px;
+  }
+
+  .owner-avatar,
+  .owner-avatar-fallback {
+    width: 140px;
+    height: 140px;
+    font-size: 40px;
+  }
+
+  .owner-info p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .owner-meta {
+    justify-content: center;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 35px;
@@ -565,7 +674,7 @@ footer h3 {
   <div class="packages">
 
     <div class="package-card">
-      <div class="package-icon">💎</div>
+      <div class="package-icon"><img src="diamond.png" alt="Free Fire diamond top up"></div>
       <h3>Weekly Membership</h3>
       <div class="amount">Weekly Benefits</div>
       <div class="price">৳ 170 <small>/ package</small></div>
@@ -627,6 +736,34 @@ footer h3 {
       <p>Follow the instructions provided by the authorized top-up service.</p>
     </div>
 
+  </div>
+</section>
+
+<!-- OWNER -->
+<section class="section" id="owner">
+  <div class="section-heading">
+    <h2>Meet The <span>Owner</span></h2>
+    <p>The person behind Diamond Zone.</p>
+  </div>
+
+  <div class="owner-card">
+    <img class="owner-avatar" src="owner.jpg" alt="Rafiul Hasan - Owner of Diamond Zone" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+    <div class="owner-avatar-fallback" aria-hidden="true">RH</div>
+    <div class="owner-info">
+      <span class="owner-role">Founder &amp; Owner</span>
+      <h3>Rafiul Hasan</h3>
+      <p>
+        Hey! I'm Rafiul, the owner of Diamond Zone. I started this page to help
+        Free Fire players find their favorite diamond and membership packages in
+        one easy place. Gaming is my passion, and I'm here to make your top-up
+        experience smooth and simple.
+      </p>
+      <div class="owner-meta">
+        <span>🎮 Free Fire Player</span>
+        <span>📍 Dhaka, Bangladesh</span>
+        <span>⚡ Fast Support</span>
+      </div>
+    </div>
   </div>
 </section>
 
