@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bondhu Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top-header">
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <div>
+                <h1>Bondhu Chat</h1>
+                <p>Stay connected, stay together.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Signup -->
+        <section class="form-box auth-box" id="signupSection">
+            <div class="welcome-icon">✦</div>
+            <h2>Create Account</h2>
+            <p class="subtitle">Join your friends on Bondhu Chat</p>
+
+            <form id="signupForm">
+                <label for="signupName">Your name</label>
+                <input type="text" id="signupName"
+                    placeholder="Enter your name" required>
+
+                <label for="signupEmail">Email address</label>
+                <input type="email" id="signupEmail"
+                    placeholder="Enter your email" required>
+
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword"
+                    placeholder="Create a password"
+                    minlength="6" required>
+
+                <button type="submit" class="primary-btn">
+                    Create Account
+                </button>
+            </form>
+
+            <p id="signupMessage" class="message"></p>
+
+            <p class="switch-text">
+                Already have an account?
+                <a href="#" id="showLogin">Login</a>
+            </p>
+        </section>
+
+
+        <!-- Login -->
+        <section class="form-box auth-box" id="loginSection" hidden>
+            <div class="welcome-icon">✦</div>
+            <h2>Welcome Back!</h2>
+            <p class="subtitle">Login to continue chatting</p>
+
+            <form id="loginForm">
+                <label for="loginEmail">Email address</label>
+                <input type="email" id="loginEmail"
+                    placeholder="Enter your email" required>
+
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword"
+                    placeholder="Enter your password" required>
+
+                <button type="submit" class="primary-btn">
+                    Login
+                </button>
+            </form>
+
+            <p id="loginMessage" class="message"></p>
+
+            <p class="switch-text">
+                Don't have an account?
+                <a href="#" id="showSignup">Sign Up</a>
+            </p>
+        </section>
+
+
+        <!-- Dashboard -->
+        <section id="dashboard" hidden>
+
+            <div class="dashboard-top">
+                <div>
+                    <p class="small-heading">YOUR ACCOUNT</p>
+                    <h2 id="userName">Welcome!</h2>
+                    <p id="userEmail" class="user-email"></p>
+                </div>
+
+                <button id="logoutButton" class="logout-btn">
+                    Logout
+                </button>
+            </div>
+
+
+            <!-- My Profile -->
+            <section class="profile-editor">
+
+                <div class="profile-editor-heading">
+                    <h2>My Profile</h2>
+                    <p>Manage your profile picture</p>
+                </div>
+
+                <div class="profile-photo-area">
+
+                    <div class="profile-photo-preview-box">
+
+                        <div id="profileAvatarFallback"
+                            class="profile-avatar-fallback">
+                            B
+                        </div>
+
+                        <img
+                            id="profilePhotoPreview"
+                            class="profile-photo-preview"
+                            src=""
+                            alt="Profile picture preview"
+                            hidden
+                        >
+
+                    </div>
+
+                    <div class="profile-photo-controls">
+
+                        <label for="profilePhotoInput">
+                            Choose Profile Picture
+                        </label>
+
+                        <input
+                            type="file"
+                            id="profilePhotoInput"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+
+                        <button
+                            type="button"
+                            id="uploadPhotoButton"
+                            class="primary-btn"
+                            disabled
+                        >
+                            Upload Photo
+                        </button>
+
+                        <p id="profilePhotoMessage"
+                            class="message"
+                            aria-live="polite">
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <div class="chat-layout">
+
+                <!-- Members and Recent Chats -->
+                <section class="members-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Messages</h2>
+                            <p>Your conversations and friends</p>
+                        </div>
+
+                        <span class="online-dot"></span>
+                    </div>
+
+
+                    <!-- Recent Chats -->
+                    <div class="chat-list-section">
+
+                        <h3 class="chat-list-title">
+                            Recent Chats
+                        </h3>
+
+                        <div id="recentChatsList"
+                            class="recent-chats-list">
+
+                            <p class="empty-chat-list">
+                                No recent conversations yet.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- All Members -->
+                    <div class="all-members-section">
+
+                        <h3 class="chat-list-title">
+                            All Members
+                        </h3>
+
+                        <div id="membersList" class="members-list">
+                            Loading members...
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Chat window -->
+                <section class="chat-panel" id="chatPanel">
+
+                    <div id="chatWelcome" class="chat-welcome">
+
+                        <div class="welcome-chat-icon">✉</div>
+
+                        <h2>Welcome to Bondhu Chat</h2>
+
+                        <p>
+                            Select a member to start a private conversation.
+                        </p>
+
+                    </div>
+
+
+                    <div id="activeChat" class="active-chat" hidden>
+
+                        <div class="chat-header">
+
+                            <button
+                                id="backToMembers"
+                                class="back-btn"
+                                type="button"
+                                aria-label="Back to members">
+                                ←
+                            </button>
+
+                            <div class="avatar" id="chatAvatar">B</div>
+
+                            <div class="chat-person">
+                                <h3 id="chatPersonName">Member</h3>
+                                <p>Private conversation</p>
+                            </div>
+
+                        </div>
+
+
+                        <div id="messagesList" class="messages-list">
+                        </div>
+
+
+                        <form id="chatForm" class="chat-form">
+
+                            <input
+                                type="text"
+                                id="messageInput"
+                                placeholder="Type a message..."
+                                maxlength="2000"
+                                autocomplete="off"
+                                required
+                            >
+
+                            <button
+                                type="submit"
+                                id="sendButton"
+                                class="send-btn"
+                                aria-label="Send message">
+                                ➤
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <p class="privacy-note">
+                Private conversations are visible to their participants.
+                Messages may be reviewed if reported for safety.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
